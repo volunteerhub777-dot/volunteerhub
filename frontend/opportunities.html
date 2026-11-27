@@ -36,87 +36,64 @@
 
     <div class="container">
       <form class="browse-bar" id="search-form" role="search" aria-label="Search opportunities" novalidate>
-        <div class="input-icon">
+        <div class="input-icon browse-bar__q">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
           <label class="sr-only" for="f-q">Search by keyword</label>
           <input class="input" id="f-q" type="search" placeholder="Search by keyword..." autocomplete="off" maxlength="80">
         </div>
-        <div class="input-icon">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-          <label class="sr-only" for="f-city">Location</label>
-          <select class="select" id="f-city"><option value="">Location</option></select>
+        <button type="button" class="btn btn-secondary browse-bar__toggle" id="filters-toggle" aria-expanded="false" aria-controls="filters-panel">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg>
+          Filters <span class="browse__badge" id="filters-count" hidden>0</span>
+        </button>
+        <div class="browse-bar__filters" id="filters-panel">
+          <div>
+            <label class="sr-only" for="f-city">Location</label>
+            <select class="select" id="f-city"><option value="">Any location</option></select>
+          </div>
+          <div>
+            <label class="sr-only" for="f-category">Category</label>
+            <select class="select" id="f-category"><option value="">All categories</option></select>
+          </div>
+          <div>
+            <label class="sr-only" for="f-date">Date</label>
+            <select class="select" id="f-date">
+              <option value="">Any date</option>
+              <option value="week">This week</option>
+              <option value="month">This month</option>
+              <option value="custom">Custom range</option>
+            </select>
+          </div>
+          <div class="browse-bar__dates" id="f-dates" role="group" aria-label="Custom date range" hidden>
+            <div class="browse-bar__date"><label for="f-from">From</label><input class="input" id="f-from" type="date"></div>
+            <div class="browse-bar__date"><label for="f-to">To</label><input class="input" id="f-to" type="date"></div>
+          </div>
+          <div>
+            <label class="sr-only" for="f-skills">Skills (comma separated)</label>
+            <input class="input" id="f-skills" type="text" placeholder="Skills, e.g. teaching" autocomplete="off" maxlength="120">
+          </div>
+          <label class="switch browse-bar__remote"><input type="checkbox" id="f-remote"> <span>Remote only</span></label>
         </div>
-        <div>
-          <label class="sr-only" for="f-category">Category</label>
-          <select class="select" id="f-category"><option value="">All Categories</option></select>
-        </div>
-        <button type="submit" class="btn btn-primary">Search</button>
+        <button type="submit" class="btn btn-primary browse-bar__submit">Search</button>
       </form>
 
-      <div class="browse browse__layout">
-        <aside class="filters" id="filters-panel" aria-label="Filters">
-          <div class="filters__head">
-            <h2>Filters</h2>
-            <button type="button" class="icon-btn filters__close" id="filters-close" aria-label="Close filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-          </div>
-          <form id="filters-form" novalidate>
-            <div class="filters__group">
-              <span class="filters__label" id="cat-label">Category</span>
-              <div class="filters__cats" id="f-cats" role="group" aria-labelledby="cat-label"></div>
-            </div>
-            <div class="filters__group">
-              <label class="filters__label" for="f-city2">Location</label>
-              <select class="select" id="f-city2"><option value="">Any Location</option></select>
-            </div>
-            <div class="filters__group">
-              <label class="filters__label" for="f-date">Date</label>
-              <select class="select" id="f-date">
-                <option value="">Any Date</option>
-                <option value="week">This week</option>
-                <option value="month">This month</option>
-                <option value="custom">Custom range</option>
-              </select>
-              <div class="field-row filters__dates" id="f-dates" hidden>
-                <div class="field"><label for="f-from">From</label><input class="input" id="f-from" type="date"></div>
-                <div class="field"><label for="f-to">To</label><input class="input" id="f-to" type="date"></div>
-              </div>
-            </div>
-            <div class="filters__group">
-              <label class="filters__label" for="f-skills">Skills</label>
-              <input class="input" id="f-skills" type="text" placeholder="teaching, first aid" autocomplete="off" maxlength="120">
-              <p class="hint xs muted mt-2">Separate skills with commas.</p>
-            </div>
-            <div class="filters__group">
-              <label class="switch"><input type="checkbox" id="f-remote"> <span>Remote only</span></label>
-            </div>
-            <button type="button" class="filters__clear" id="filters-clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></svg>Clear Filters</button>
-            <button type="button" class="btn btn-primary btn-block filters__apply" id="filters-apply">Show results</button>
-          </form>
-        </aside>
-        <div class="filters-scrim" id="filters-scrim" hidden></div>
-
-        <section class="browse__results" aria-label="Results">
-          <div class="browse__mobilebar">
-            <button type="button" class="btn btn-secondary" id="filters-toggle" aria-expanded="false" aria-controls="filters-panel">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg>
-              Filters <span class="browse__badge" id="filters-count" hidden>0</span>
-            </button>
-          </div>
-          <div class="browse__summary">
-            <p class="browse__count" id="results-count" role="status" aria-live="polite">Loading&hellip;</p>
-            <label class="browse__sort"><span>Sort by</span>
-              <select class="select" id="f-sort">
-                <option value="soonest">Starting soonest</option>
-                <option value="newest">Newest listings</option>
-                <option value="spots">Most spots left</option>
-              </select>
-            </label>
-          </div>
-          <div class="chips browse__active" id="active-filters" aria-label="Active filters"></div>
-          <div class="grid grid-cards browse__grid" id="results" aria-live="polite"></div>
-          <div id="pagination"></div>
-        </section>
-      </div>
+      <section class="browse" aria-label="Results">
+        <div class="browse__summary">
+          <p class="browse__count" id="results-count" role="status" aria-live="polite" tabindex="-1">Loading&hellip;</p>
+          <label class="browse__sort"><span>Sort by</span>
+            <select class="select" id="f-sort">
+              <option value="soonest">Starting soonest</option>
+              <option value="newest">Newest listings</option>
+              <option value="spots">Most spots left</option>
+            </select>
+          </label>
+        </div>
+        <div class="browse__activebar" id="active-bar" hidden>
+          <div class="chips browse__active" id="active-filters" role="group" aria-label="Active filters"></div>
+          <button type="button" class="browse__clear" id="filters-clear" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></svg>Clear filters</button>
+        </div>
+        <div class="grid grid-cards browse__grid" id="results" aria-live="polite"></div>
+        <div id="pagination"></div>
+      </section>
     </div>
   </main>
 

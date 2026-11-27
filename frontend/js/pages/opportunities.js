@@ -27,13 +27,17 @@
     return null;
   }
   function dateMode() {
-    if (!state.dateFrom && !state.dateTo) return customDates ? 'custom' : '';
+    if (customDates) return 'custom';
+    if (!state.dateFrom && !state.dateTo) return '';
     var w = presetRange('week'), m = presetRange('month');
     if (w && state.dateFrom === w.from && state.dateTo === w.to) return 'week';
     if (m && state.dateFrom === m.from && state.dateTo === m.to) return 'month';
     return 'custom';
   }
-  function selectedCats() { return state.category ? state.category.split(',').filter(Boolean) : []; }
+  function selectedCats() {
+    return state.category.split(',').filter(function (k, i, all) { return k && all.indexOf(k) === i; });
+  }
+  function parseSkills(v) { return v.split(',').map(function (s) { return s.trim(); }).filter(Boolean).join(','); }
   function catByKey(k) { return categories.filter(function (x) { return x.slug === k || x._id === k; })[0]; }
 
   /* ---- URL <-> state ---- */
@@ -66,25 +70,26 @@
     }
   }
 
+  /** The select holds one category. Links with several (or an unlisted one) get a temporary extra option. */
+  function syncCategory() {
+    var extra = el.category.querySelector('option[data-extra]');
+    if (extra) extra.remove();
+    var sel = selectedCats();
+    var cat = sel.length === 1 ? catByKey(sel[0]) : null;
+    if (!sel.length || cat) { el.category.value = cat ? cat.slug : ''; return; }
+    var o = document.createElement('option');
+    o.value = '__extra'; o.setAttribute('data-extra', '');
+    o.textContent = sel.length > 1 ? 'Multiple categories' : sel[0];
+    el.category.appendChild(o);
+    el.category.value = '__extra';
+  }
+
   function syncForm() {
     el.q.value = state.q;
-    [el.city, el.city2].forEach(function (s) {
-      ensureCityOption(s, state.city);
-      var match = Array.prototype.filter.call(s.options, function (o) { return o.value.toLowerCase() === state.city.toLowerCase(); })[0];
-      s.value = match ? match.value : '';
-    });
-    var sel = selectedCats();
-    el.cats.querySelectorAll('input[type="checkbox"]').forEach(function (cb) { cb.checked = sel.indexOf(cb.value) >= 0; });
-    var multi = el.category.querySelector('option[data-multi]');
-    if (multi) multi.remove();
-    if (sel.length > 1) {
-      var o = document.createElement('option');
-      o.value = '__multi'; o.setAttribute('data-multi', ''); o.textContent = sel.length + ' categories';
-      el.category.appendChild(o);
-      el.category.value = '__multi';
-    } else {
-      el.category.value = sel[0] || '';
-    }
+    ensureCityOption(el.city, state.city);
+    var match = Array.prototype.filter.call(el.city.options, function (o) { return o.value.toLowerCase() === state.city.toLowerCase(); })[0];
+    el.city.value = match ? match.value : '';
+    syncCategory();
     var mode = dateMode();
     el.date.value = mode;
     el.dates.hidden = mode !== 'custom';
@@ -117,18 +122,19 @@
       return '<span class="chip chip-removable">' + esc(f.label) +
         '<button type="button" data-remove="' + esc(f.key) + '" aria-label="Remove filter: ' + esc(f.label) + '">' + ui.icon('x') + '</button></span>';
     }).join('');
-    // The badge counts the filters inside the panel (not the keyword).
+    // The badge counts the filters behind the mobile "Filters" button (not the keyword).
     var n = list.filter(function (f) { return f.key !== 'q'; }).length;
     el.filtersCount.textContent = n;
     el.filtersCount.hidden = n === 0;
     el.clear.disabled = list.length === 0;
+    el.activeBar.hidden = list.length === 0;
   }
 
   /* ---- Data ---- */
   async function load() {
     var my = ++reqId;
     renderChips();
-    ui.renderSkeletonCards(el.results, 6);
+    ui.renderSkeletonCards(el.results, 8);
     el.pagination.innerHTML = '';
     el.count.textContent = 'Loading…';
     try {
@@ -174,13 +180,6 @@
     load();
   }
 
-  function onCatsChange() {
-    var picked = [];
-    el.cats.querySelectorAll('input[type="checkbox"]:checked').forEach(function (cb) { picked.push(cb.value); });
-    state.category = picked.join(',');
-    commit(true);
-  }
-
   function onDateChange() {
     var mode = el.date.value;
     customDates = mode === 'custom';
@@ -200,46 +199,36 @@
     commit(true);
   }
 
-  function setDrawer(open) {
-    el.panel.classList.toggle('is-open', open);
-    el.scrim.hidden = !open;
+  /** Mobile only: show or hide the controls under the search field (desktop always shows them). */
+  function setFiltersOpen(open) {
+    el.form.classList.toggle('is-open', open);
     el.toggle.setAttribute('aria-expanded', String(open));
-    document.body.classList.toggle('menu-open', open);
-    if (open) el.close.focus(); else if (document.activeElement && el.panel.contains(document.activeElement)) el.toggle.focus();
   }
 
   async function loadCategories() {
     try {
       var cats = await VH.api.get('/categories');
       categories = Array.isArray(cats) ? cats : (cats && cats.items) || [];
-      el.category.innerHTML = '<option value="">All Categories</option>' + categories.map(function (c) {
+      el.category.innerHTML = '<option value="">All categories</option>' + categories.map(function (c) {
         return '<option value="' + esc(c.slug) + '">' + esc(c.name) + '</option>';
-      }).join('');
-      el.cats.innerHTML = categories.map(function (c) {
-        return '<label class="check"><input type="checkbox" value="' + esc(c.slug) + '"><span>' + esc(c.name) + '<b>' + (Number(c.opportunityCount) || 0) + '</b></span></label>';
       }).join('');
       // Old links may carry category ids: normalise to slugs.
       state.category = selectedCats().map(function (k) { var c = catByKey(k); return c ? c.slug : k; }).join(',');
-    } catch (e) {
-      el.cats.innerHTML = '<p class="small muted">Categories are unavailable right now.</p>';
-    }
+    } catch (e) { /* the page works without the category list */ }
   }
 
   async function loadCities() {
     try {
       var list = await VH.api.get('/opportunities/cities');
       cities = Array.isArray(list) ? list : [];
-      var opts = cities.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
-      el.city.innerHTML = '<option value="">Location</option>' + opts;
-      el.city2.innerHTML = '<option value="">Any Location</option>' + opts;
+      el.city.innerHTML = '<option value="">Any location</option>' + cities.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('');
     } catch (e) { /* the page works without the city list */ }
   }
 
   (async function init() {
     await VH.ready;
-    var ids = { q: 'f-q', category: 'f-category', city: 'f-city', city2: 'f-city2', date: 'f-date', dates: 'f-dates', from: 'f-from', to: 'f-to', skills: 'f-skills', remote: 'f-remote', sort: 'f-sort', cats: 'f-cats',
-      results: 'results', active: 'active-filters', count: 'results-count', pagination: 'pagination', clear: 'filters-clear', filtersCount: 'filters-count',
-      panel: 'filters-panel', scrim: 'filters-scrim', toggle: 'filters-toggle', close: 'filters-close', apply: 'filters-apply' };
+    var ids = { form: 'search-form', q: 'f-q', category: 'f-category', city: 'f-city', date: 'f-date', dates: 'f-dates', from: 'f-from', to: 'f-to', skills: 'f-skills', remote: 'f-remote', sort: 'f-sort',
+      results: 'results', activeBar: 'active-bar', active: 'active-filters', count: 'results-count', pagination: 'pagination', clear: 'filters-clear', filtersCount: 'filters-count', toggle: 'filters-toggle' };
     Object.keys(ids).forEach(function (k) { el[k] = document.getElementById(ids[k]); });
 
     readUrl();
@@ -248,37 +237,42 @@
     // Arriving from the navbar search icon: put the cursor in the keyword field.
     var focusSearch = new URLSearchParams(window.location.search).get('focus') === 'search';
 
-    el.toggle.addEventListener('click', function () { setDrawer(!el.panel.classList.contains('is-open')); });
-    el.close.addEventListener('click', function () { setDrawer(false); });
-    el.apply.addEventListener('click', function () { setDrawer(false); });
-    el.scrim.addEventListener('click', function () { setDrawer(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && el.panel.classList.contains('is-open')) setDrawer(false); });
+    el.toggle.addEventListener('click', function () { setFiltersOpen(!el.form.classList.contains('is-open')); });
 
-    var typing = ui.debounce(function () { state.q = el.q.value.trim(); commit(false); }, 350);
+    var typing = ui.debounce(function () {
+      var q = el.q.value.trim();
+      if (q === state.q) return;
+      state.q = q;
+      commit(false);
+    }, 350);
     el.q.addEventListener('input', typing);
-    document.getElementById('search-form').addEventListener('submit', function (e) {
+    el.form.addEventListener('submit', function (e) {
       e.preventDefault();
       state.q = el.q.value.trim();
+      state.skills = parseSkills(el.skills.value); // Enter may beat the debounce
       commit(true);
     });
     el.category.addEventListener('change', function () {
-      if (el.category.value === '__multi') return;
+      if (el.category.value === '__extra') return;
       state.category = el.category.value;
       commit(true);
     });
-    [el.city, el.city2].forEach(function (s) { s.addEventListener('change', function () { state.city = s.value; commit(true); }); });
-    el.cats.addEventListener('change', onCatsChange);
+    el.city.addEventListener('change', function () { state.city = el.city.value; commit(true); });
     el.date.addEventListener('change', onDateChange);
     [el.from, el.to].forEach(function (i) { i.addEventListener('change', function () { state.dateFrom = el.from.value; state.dateTo = el.to.value; commit(true); }); });
     var skillsTyping = ui.debounce(function () {
-      state.skills = el.skills.value.split(',').map(function (s) { return s.trim(); }).filter(Boolean).join(',');
+      var skills = parseSkills(el.skills.value);
+      if (skills === state.skills) return;
+      state.skills = skills;
       state.page = 1; writeUrl(false); renderChips(); load();
     }, 400);
     el.skills.addEventListener('input', skillsTyping);
     el.remote.addEventListener('change', function () { state.remote = el.remote.checked ? 'true' : ''; commit(true); });
     el.sort.addEventListener('change', function () { state.sort = el.sort.value; commit(true); });
-    el.clear.addEventListener('click', clearAll);
-    document.getElementById('filters-form').addEventListener('submit', function (e) { e.preventDefault(); });
+    el.clear.addEventListener('click', function () {
+      clearAll();
+      el.count.focus({ preventScroll: true }); // the button hides itself, so keep focus nearby
+    });
 
     el.active.addEventListener('click', function (e) {
       var b = e.target.closest('[data-remove]');
@@ -294,7 +288,7 @@
       commit(true);
     });
 
-    window.addEventListener('popstate', function () { readUrl(); syncForm(); load(); });
+    window.addEventListener('popstate', function () { customDates = false; readUrl(); syncForm(); load(); });
 
     await Promise.all([loadCategories(), loadCities()]);
     syncForm();
