@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create your account - VolunteerHub</title>
+  <meta name="description" content="Join VolunteerHub as a volunteer or register your organization.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script defer src="/js/core/config.js"></script>
+  <script defer src="/js/core/images.js"></script>
+  <script defer src="/js/core/ui.js"></script>
+  <script defer src="/js/core/api.js"></script>
+  <script defer src="/js/core/auth.js"></script>
+  <script defer src="/js/pages/register.js"></script>
+</head>
+<body class="auth-page">
+  <main id="main" class="auth">
+    <aside class="auth__aside">
+      <img class="auth__photo" data-vh-img="auth" data-w="1200" alt="" decoding="async">
+      <div class="auth__aside-copy">
+        <a class="auth__logo" href="/index.html" aria-label="VolunteerHub home"><span data-vh-logo></span><span>VolunteerHub</span></a>
+        <p class="auth__aside-title">Be the change.<br>Volunteer today.</p>
+      </div>
+      <p class="auth__credit">Photo: <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a></p>
+    </aside>
+
+    <section class="auth__main">
+      <div class="auth__card">
+        <div class="auth__top">
+          <a class="brand" href="/index.html" aria-label="VolunteerHub home"><span data-vh-logo></span><span>VolunteerHub</span></a>
+          <a class="auth__home" href="/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back to home</a>
+        </div>
+
+        <div id="register-panel">
+          <nav class="auth-tabs" aria-label="Log in or sign up">
+            <a href="/login.html" id="tab-login">Login</a>
+            <a href="/register.html" aria-current="page">Sign Up</a>
+          </nav>
+          <h1 class="sr-only">Create your account</h1>
+          <div id="auth-banner"></div>
+
+          <form id="register-form" novalidate>
+            <fieldset class="field fieldset">
+              <legend class="field-label">I want to</legend>
+              <div class="option-cards">
+                <label class="option-card">
+                  <input type="radio" name="accountType" value="volunteer" checked>
+                  <span class="option-card__body">
+                    <span class="option-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+                    <span class="option-card__title">Volunteer</span>
+                    <span class="option-card__text">Find opportunities and give my time.</span>
+                  </span>
+                </label>
+                <label class="option-card">
+                  <input type="radio" name="accountType" value="organization">
+                  <span class="option-card__body">
+                    <span class="option-card__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></svg></span>
+                    <span class="option-card__title">Organization</span>
+                    <span class="option-card__text">Post opportunities and find volunteers.</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="field">
+              <label class="sr-only" for="fullName">Full name</label>
+              <div class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input class="input" id="fullName" name="fullName" type="text" placeholder="Full name" autocomplete="name" maxlength="80" required></div>
+            </div>
+            <div class="field">
+              <label class="sr-only" for="email">Email address</label>
+              <div class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><input class="input" id="email" name="email" type="email" placeholder="Email Address" autocomplete="email" inputmode="email" required></div>
+            </div>
+            <div class="field">
+              <label class="sr-only" for="password">Password</label>
+              <div class="input-icon input-group"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input class="input" id="password" name="password" type="password" placeholder="Password" autocomplete="new-password" aria-describedby="pw-hint" required>
+                <button type="button" class="toggle-pass" data-toggle-pass aria-label="Show password" aria-pressed="false"></button>
+              </div>
+              <div class="strength" id="pw-strength" data-level="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <p class="hint" id="pw-hint">At least 8 characters with an uppercase letter, a lowercase letter and a number. <span id="pw-strength-label" class="strength-label" aria-live="polite"></span></p>
+            </div>
+            <div class="field">
+              <label class="sr-only" for="confirmPassword">Confirm password</label>
+              <div class="input-icon input-group"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><input class="input" id="confirmPassword" name="confirmPassword" type="password" placeholder="Confirm password" autocomplete="new-password" required>
+                <button type="button" class="toggle-pass" data-toggle-pass aria-label="Show password" aria-pressed="false"></button>
+              </div>
+            </div>
+
+            <div id="org-fields" class="org-fields" hidden>
+              <h2 class="org-fields__title">About your organization</h2>
+              <div class="field">
+                <label for="organizationName">Organization name <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="organizationName" name="organizationName" type="text" maxlength="120" autocomplete="organization">
+              </div>
+              <div class="field-row">
+                <div class="field">
+                  <label for="organizationCity">City</label>
+                  <input class="input" id="organizationCity" name="organizationCity" type="text" maxlength="60" autocomplete="address-level2">
+                </div>
+                <div class="field">
+                  <label for="organizationCountry">Country</label>
+                  <input class="input" id="organizationCountry" name="organizationCountry" type="text" maxlength="60" autocomplete="country-name">
+                </div>
+              </div>
+              <div class="field">
+                <label for="organizationDescription">Short description</label>
+                <textarea class="textarea" id="organizationDescription" name="organizationDescription" rows="3" maxlength="500" placeholder="What does your organization do?"></textarea>
+                <p class="hint">You can add the full story later from your organization profile.</p>
+              </div>
+            </div>
+
+            <div id="form-error" class="alert alert-danger" role="alert" hidden></div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="submit-btn">Create account</button>
+            <p class="auth__legal">By creating an account you agree to use VolunteerHub respectfully and to keep your information accurate.</p>
+          </form>
+
+
+          <p class="auth__switch">Already have an account? <a href="/login.html" id="login-link">Login</a></p>
+        </div>
+
+        <div id="check-inbox" class="auth-panel" hidden>
+          <div class="auth-panel__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+          <h1>Check your inbox</h1>
+          <p>We sent a confirmation link to <strong id="sent-email" class="break"></strong>. Open it to activate your account. It can take a minute to arrive, so check your spam folder too.</p>
+          <div id="resend-message" role="status" class="small"></div>
+          <div class="auth-panel__actions">
+            <button type="button" class="btn btn-secondary" id="resend-btn">Resend email</button>
+            <a class="btn btn-ghost" href="/login.html">Go to log in</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

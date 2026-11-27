@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Organization dashboard - VolunteerHub</title>
+  <meta name="description" content="Manage your opportunities, review applications and track volunteer hours.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/organization.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script defer src="/js/core/config.js"></script>
+  <script defer src="/js/core/images.js"></script>
+  <script defer src="/js/core/ui.js"></script>
+  <script defer src="/js/core/api.js"></script>
+  <script defer src="/js/core/auth.js"></script>
+  <script defer src="/js/pages/dash-shell.js"></script>
+  <script defer src="/js/pages/organization-dashboard.js"></script>
+</head>
+<body data-dash-title="Organization Dashboard">
+  <div class="dash">
+    <aside id="sidebar" class="dash-sidebar" aria-label="Organization navigation"></aside>
+    <main id="main" class="dash-main">
+      <div id="page-root" aria-live="polite">
+        <div class="od-skeleton" aria-hidden="true">
+          <div class="skeleton sk-title"></div>
+          <div class="skeleton sk-line w-40"></div>
+          <div class="od-skeleton__tiles">
+            <div class="skeleton od-skeleton__tile"></div>
+            <div class="skeleton od-skeleton__tile"></div>
+            <div class="skeleton od-skeleton__tile"></div>
+            <div class="skeleton od-skeleton__tile"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

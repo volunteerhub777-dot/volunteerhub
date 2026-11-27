@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VolunteerHub - Volunteer today, create change</title>
+  <meta name="description" content="VolunteerHub connects people who have time to give with community organizations that need hands. Browse opportunities, apply in minutes and track your impact.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script defer src="/js/core/config.js"></script>
+  <script defer src="/js/core/images.js"></script>
+  <script defer src="/js/core/ui.js"></script>
+  <script defer src="/js/core/api.js"></script>
+  <script defer src="/js/core/auth.js"></script>
+  <script defer src="/js/pages/home.js"></script>
+</head>
+<body class="has-hero">
+  <header id="navbar"></header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__img" data-vh-img="hero" data-w="1800" alt="" fetchpriority="high" decoding="async">
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="container hero__inner">
+        <p class="pill-tag">Together for a better tomorrow</p>
+        <h1 class="hero__title" id="hero-title">Volunteer Today, <span>Create Change</span></h1>
+        <p class="hero__lead">Join a community of kind people and make a positive impact in your community.</p>
+
+        <form class="hero-search" id="hero-search" role="search" aria-label="Search volunteer opportunities">
+          <label class="hero-search__field">
+            <span class="sr-only">Search opportunities</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            <input type="search" name="q" placeholder="Search for opportunities..." autocomplete="off" maxlength="80">
+          </label>
+          <button type="submit" class="btn btn-primary btn-arrow"><span>Explore Opportunities</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></button>
+        </form>
+
+        <dl class="hero-stats" id="stats-strip" aria-label="VolunteerHub in numbers">
+          <div class="hero-stat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div><dt>Active Volunteers</dt><dd data-stat="volunteers">&ndash;</dd></div>
+          </div>
+          <div class="hero-stat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+            <div><dt>Open Opportunities</dt><dd data-stat="opportunities">&ndash;</dd></div>
+          </div>
+          <div class="hero-stat">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7"/><path d="M12 2 20 7H4Z"/></svg>
+            <div><dt>Partner Organizations</dt><dd data-stat="organizations">&ndash;</dd></div>
+          </div>
+        </dl>
+      </div>
+      <svg class="hero__wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 120V66C230 8 520 -8 820 40c250 40 430 34 620-14V120Z"/></svg>
+    </section>
+
+    <!-- Get involved: categories -->
+    <section class="involve" aria-labelledby="cat-title">
+      <div class="container">
+        <div class="involve__head">
+          <p class="eyebrow">Get Involved</p>
+          <h2 id="cat-title">Find the Perfect Opportunity</h2>
+          <a class="text-link involve__all" href="/opportunities.html">View All <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+        <div class="cat-grid" id="categories-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Featured -->
+    <section class="featured" aria-labelledby="feat-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 id="feat-title">Happening soon</h2>
+            <p id="featured-sub">Hand-picked opportunities that could use you this month.</p>
+          </div>
+          <a class="text-link" href="/opportunities.html">Browse all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+        <div class="grid grid-cards" id="featured-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
+      <div class="container">
+        <div class="section-head how-head">
+          <div>
+            <h2 id="how-title">How it works</h2>
+            <p>Whether you are giving time or looking for it, it takes three steps.</p>
+          </div>
+          <div class="tabs" role="tablist" aria-label="Choose your role" id="how-tabs">
+            <button class="tab" role="tab" id="tab-vol" aria-controls="panel-vol" aria-selected="true" data-tab="vol">For volunteers</button>
+            <button class="tab" role="tab" id="tab-org" aria-controls="panel-org" aria-selected="false" data-tab="org">For organizations</button>
+          </div>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-vol" aria-labelledby="tab-vol">
+          <ol class="steps">
+            <li class="step"><span class="step__num" aria-hidden="true">1</span><h3>Create your profile</h3><p>Sign up for free, confirm your email and tell us your skills, interests and when you are available.</p></li>
+            <li class="step"><span class="step__num" aria-hidden="true">2</span><h3>Find a good fit</h3><p>Filter by cause, city, dates or skills. See exactly how many spots are left before you apply.</p></li>
+            <li class="step"><span class="step__num" aria-hidden="true">3</span><h3>Show up and track hours</h3><p>Get notified when you are accepted. Organizations log your hours so your impact is on record.</p></li>
+          </ol>
+          <a class="btn btn-primary btn-arrow" href="/register.html"><span>Become a volunteer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+
+        <div class="tab-panel" role="tabpanel" id="panel-org" aria-labelledby="tab-org" hidden>
+          <ol class="steps">
+            <li class="step"><span class="step__num" aria-hidden="true">1</span><h3>Register your organization</h3><p>Create an account, describe your mission and get verified so volunteers know who they are helping.</p></li>
+            <li class="step"><span class="step__num" aria-hidden="true">2</span><h3>Post an opportunity</h3><p>Set dates, location, requirements and how many people you need. Close it whenever you are full.</p></li>
+            <li class="step"><span class="step__num" aria-hidden="true">3</span><h3>Choose and record</h3><p>Review applications, accept the right people, send announcements and record attendance and hours.</p></li>
+          </ol>
+          <a class="btn btn-primary btn-arrow" href="/register.html?type=organization"><span>Register your organization</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Impact band -->
+    <section class="impact" aria-labelledby="impact-title">
+      <div class="container impact__grid">
+        <div>
+          <h2 id="impact-title">Small hours add up to real change.</h2>
+          <p>Every shift on VolunteerHub is recorded by the organization you helped, so the hours you give are never lost. Together, our community has given</p>
+          <p class="impact__big"><span id="impact-hours" data-stat="hours">&ndash;</span> <span class="impact__unit">hours</span></p>
+        </div>
+        <div class="impact__quote">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/><path d="M5 3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2 1 1 0 0 1 1 1v1a2 2 0 0 1-2 2 1 1 0 0 0-1 1v2a1 1 0 0 0 1 1 6 6 0 0 0 6-6V5a2 2 0 0 0-2-2z"/></svg>
+          <blockquote>Small actions make a big difference.</blockquote>
+          <ul class="impact__list" role="list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              <div><strong>Verified organizations</strong><span>Look for the green check before you apply.</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+              <div><strong>Your hours, on the record</strong><span>Attendance and hours are logged for every accepted shift.</span></div>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+              <div><strong>Never miss a shift</strong><span>Status updates and 24-hour reminders land in your notifications.</span></div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" aria-labelledby="cta-title">
+      <div class="container">
+        <div class="cta-card">
+          <div>
+            <h2 id="cta-title">Ready to lend a hand?</h2>
+            <p>Join free as a volunteer, or bring your organization and meet the people who want to help.</p>
+          </div>
+          <div class="cta-card__actions">
+            <a class="btn btn-lg btn-light btn-arrow" href="/register.html"><span>Sign up as a volunteer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            <a class="btn btn-lg btn-secondary cta-card__ghost" href="/register.html?type=organization">Register your organization</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+</body>
+</html>

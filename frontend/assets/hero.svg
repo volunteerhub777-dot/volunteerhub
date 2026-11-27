@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 640" width="720" height="640" role="img" aria-label="Three volunteers planting and tending a community garden under a large tree">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0fdf4"/>
+      <stop offset="1" stop-color="#dcfce7"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="720" height="640" rx="36"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="720" height="640" fill="url(#sky)"/>
+    <circle cx="566" cy="140" r="54" fill="#f5c451"/>
+    <circle cx="566" cy="140" r="78" fill="#f5c451" opacity=".22"/>
+
+    <!-- soft clouds -->
+    <g fill="#ffffff" opacity=".9">
+      <rect x="70" y="110" width="120" height="26" rx="13"/>
+      <rect x="104" y="92" width="64" height="30" rx="15"/>
+      <rect x="400" y="70" width="96" height="22" rx="11"/>
+      <rect x="430" y="55" width="50" height="26" rx="13"/>
+    </g>
+
+    <!-- hills -->
+    <path d="M0 400C110 330 250 350 370 395C490 440 610 360 720 390V640H0Z" fill="#bbf0cf"/>
+    <path d="M0 470C140 410 280 445 410 475C520 500 630 450 720 468V640H0Z" fill="#86d9a6"/>
+    <path d="M0 535C150 495 300 520 430 530C560 540 640 515 720 520V640H0Z" fill="#22a35a"/>
+    <path d="M0 590C200 565 420 585 720 568V640H0Z" fill="#15803d"/>
+
+    <!-- tree -->
+    <g>
+      <path d="M150 470c4-60 2-110-6-150h26c-6 40-4 90 2 150Z" fill="#a47148"/>
+      <path d="M160 360c-18-20-30-26-44-30M160 380c14-14 28-22 46-24" stroke="#a47148" stroke-width="9" stroke-linecap="round" fill="none"/>
+      <circle cx="158" cy="278" r="74" fill="#166534"/>
+      <circle cx="98" cy="318" r="52" fill="#15803d"/>
+      <circle cx="222" cy="316" r="56" fill="#22a35a"/>
+      <circle cx="160" cy="236" r="40" fill="#22a35a" opacity=".85"/>
+      <circle cx="120" cy="270" r="9" fill="#a3e635"/>
+      <circle cx="200" cy="288" r="7" fill="#a3e635"/>
+      <circle cx="170" cy="324" r="8" fill="#bbf0cf"/>
+    </g>
+
+    <!-- raised garden bed -->
+    <g>
+      <rect x="318" y="486" width="262" height="40" rx="8" fill="#a47148"/>
+      <rect x="318" y="486" width="262" height="12" rx="6" fill="#c08a5c"/>
+      <ellipse cx="449" cy="486" rx="126" ry="8" fill="#6b4423"/>
+      <g fill="#22a35a">
+        <path d="M352 486c0-18 2-30 8-40 6 10 8 22 8 40Z"/>
+        <path d="M400 486c0-14 3-24 8-32 5 8 7 18 7 32Z" fill="#15803d"/>
+        <path d="M520 486c0-20 2-34 9-44 7 10 9 24 9 44Z"/>
+        <path d="M558 486c0-12 2-20 6-27 4 7 6 15 6 27Z" fill="#15803d"/>
+      </g>
+      <g>
+        <circle cx="478" cy="478" r="9" fill="#e5533d"/>
+        <circle cx="494" cy="482" r="7" fill="#e5533d"/>
+        <path d="M478 470c2-5 6-7 10-7" stroke="#166534" stroke-width="3" stroke-linecap="round" fill="none"/>
+      </g>
+    </g>
+
+    <!-- volunteer 1 : planting a sapling (left) -->
+    <g transform="translate(262 520)">
+      <rect x="-17" y="-8" width="14" height="52" rx="7" fill="#0f3d2e"/>
+      <rect x="3" y="-8" width="14" height="52" rx="7" fill="#14532d"/>
+      <ellipse cx="-10" cy="46" rx="14" ry="6" fill="#0a2a1f"/>
+      <ellipse cx="12" cy="46" rx="14" ry="6" fill="#0a2a1f"/>
+      <rect x="-25" y="-84" width="50" height="84" rx="24" fill="#a3e635"/>
+      <path d="M-25 -40c14 8 36 8 50 0" stroke="#86c523" stroke-width="3" fill="none" opacity=".5"/>
+      <circle cx="0" cy="-108" r="22" fill="#e8b48b"/>
+      <path d="M-23 -110a23 23 0 0 1 46 -2c-10-9-30-11-46 2Z" fill="#3b2418"/>
+      <path d="M12 -64c24 4 40 14 48 40" stroke="#a3e635" stroke-width="15" stroke-linecap="round" fill="none"/>
+      <circle cx="60" cy="-20" r="8" fill="#e8b48b"/>
+      <!-- sapling in hand -->
+      <path d="M64 -16v34" stroke="#166534" stroke-width="4" stroke-linecap="round"/>
+      <path d="M64 -2c0-12-8-18-18-18 0 11 6 18 18 18Z" fill="#22a35a"/>
+      <path d="M64 -10c0-11 7-16 16-16 0 10-6 16-16 16Z" fill="#15803d"/>
+      <path d="M-14 -62c-12 14-20 30-22 48" stroke="#a3e635" stroke-width="15" stroke-linecap="round" fill="none"/>
+      <circle cx="-36" cy="-12" r="8" fill="#e8b48b"/>
+    </g>
+
+    <!-- volunteer 2 : carrying a crate (centre) -->
+    <g transform="translate(402 530)">
+      <rect x="-17" y="-8" width="14" height="52" rx="7" fill="#14532d"/>
+      <rect x="3" y="-8" width="14" height="52" rx="7" fill="#0f3d2e"/>
+      <ellipse cx="-10" cy="46" rx="14" ry="6" fill="#0a2a1f"/>
+      <ellipse cx="12" cy="46" rx="14" ry="6" fill="#0a2a1f"/>
+      <rect x="-25" y="-84" width="50" height="84" rx="24" fill="#ffffff"/>
+      <path d="M-25 -44h50" stroke="#dcfce7" stroke-width="10"/>
+      <circle cx="0" cy="-108" r="22" fill="#8d5a3b"/>
+      <path d="M-23 -112c4-16 40-16 46 0-12-5-30-6-46 0Z" fill="#1b2420"/>
+      <circle cx="0" cy="-130" r="14" fill="#1b2420"/>
+      <!-- crate -->
+      <rect x="-40" y="-52" width="80" height="44" rx="6" fill="#c08a5c"/>
+      <path d="M-40 -38h80M-40 -24h80" stroke="#a47148" stroke-width="3"/>
+      <circle cx="-22" cy="-58" r="10" fill="#f5c451"/>
+      <circle cx="-2" cy="-62" r="10" fill="#e5533d"/>
+      <circle cx="18" cy="-58" r="10" fill="#22a35a"/>
+      <circle cx="-30" cy="-30" r="0" fill="none"/>
+      <path d="M-24 -62c-10 14-16 30-14 46" stroke="#ffffff" stroke-width="14" stroke-linecap="round" fill="none"/>
+      <path d="M24 -62c10 14 16 30 14 46" stroke="#ffffff" stroke-width="14" stroke-linecap="round" fill="none"/>
+    </g>
+
+    <!-- volunteer 3 : watering (right) -->
+    <g transform="translate(528 524)">
+      <rect x="-17" y="-8" width="14" height="52" rx="7" fill="#0f3d2e"/>
+      <rect x="3" y="-8" width="14" height="52" rx="7" fill="#14532d"/>
+      <ellipse cx="-10" cy="46" rx="14" ry="6" fill="#0a2a1f"/>
+      <ellipse cx="12" cy="46" rx="14" ry="6" fill="#0a2a1f"/>
+      <rect x="-25" y="-84" width="50" height="84" rx="24" fill="#15803d"/>
+      <path d="M-25 -30h50" stroke="#166534" stroke-width="3" opacity=".6"/>
+      <circle cx="0" cy="-108" r="22" fill="#f1c9a5"/>
+      <path d="M-24 -104c-8 14-6 34 6 38 0-14 2-26 8-34 8 6 20 6 34 4-4-20-30-26-48-8Z" fill="#c2733a"/>
+      <path d="M-14 -66c-16 8-30 14-48 8" stroke="#15803d" stroke-width="15" stroke-linecap="round" fill="none"/>
+      <!-- watering can -->
+      <g transform="translate(-100 -92)">
+        <rect x="10" y="12" width="46" height="36" rx="8" fill="#f5c451"/>
+        <path d="M56 22l36-14v10l-36 14Z" fill="#e0a92b"/>
+        <path d="M10 22c-14 0-14 20 0 20" stroke="#e0a92b" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <path d="M18 12c6-12 28-12 34 0" stroke="#e0a92b" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </g>
+      <g fill="#7cc5f0">
+        <circle cx="-108" cy="-72" r="3"/><circle cx="-118" cy="-52" r="3"/><circle cx="-104" cy="-42" r="3"/><circle cx="-124" cy="-30" r="3"/><circle cx="-112" cy="-18" r="3"/>
+      </g>
+      <path d="M14 -62c16 10 28 22 32 40" stroke="#15803d" stroke-width="15" stroke-linecap="round" fill="none"/>
+    </g>
+
+    <!-- floating impact card -->
+    <g>
+      <rect x="470" y="218" width="190" height="78" rx="18" fill="#ffffff"/>
+      <rect x="470" y="218" width="190" height="78" rx="18" fill="none" stroke="#e4e6df"/>
+      <circle cx="510" cy="257" r="20" fill="#dcfce7"/>
+      <path d="M510 269c-11-7-12-16-6-18 3-.8 6 1.200 6 3.500 0-2.300 3-4.300 6-3.500 6 2 5 11-6 18Z" fill="#15803d"/>
+      <rect x="544" y="243" width="86" height="9" rx="4.500" fill="#1b2420" opacity=".85"/>
+      <rect x="544" y="262" width="60" height="8" rx="4" fill="#5b6660" opacity=".45"/>
+    </g>
+    <g>
+      <rect x="40" y="410" width="132" height="52" rx="16" fill="#ffffff"/>
+      <rect x="40" y="410" width="132" height="52" rx="16" fill="none" stroke="#e4e6df"/>
+      <circle cx="68" cy="436" r="13" fill="#a3e635"/>
+      <path d="M62 436l5 5 9-10" stroke="#0f3d2e" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="90" y="426" width="64" height="8" rx="4" fill="#1b2420" opacity=".8"/>
+      <rect x="90" y="441" width="42" height="7" rx="3.500" fill="#5b6660" opacity=".4"/>
+    </g>
+
+    <!-- butterflies / petals -->
+    <g fill="#f5c451">
+      <circle cx="350" cy="352" r="5"/><circle cx="640" cy="360" r="4"/><circle cx="290" cy="300" r="3.500"/>
+    </g>
+    <g fill="#ffffff">
+      <circle cx="610" cy="420" r="4"/><circle cx="60" cy="560" r="5"/>
+    </g>
+  </g>
+</svg>

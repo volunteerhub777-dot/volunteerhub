@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verify your email - VolunteerHub</title>
+  <meta name="description" content="Confirm your email address to activate your VolunteerHub account.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script defer src="/js/core/config.js"></script>
+  <script defer src="/js/core/images.js"></script>
+  <script defer src="/js/core/ui.js"></script>
+  <script defer src="/js/core/api.js"></script>
+  <script defer src="/js/core/auth.js"></script>
+  <script defer src="/js/pages/verify-email.js"></script>
+</head>
+<body class="auth-page">
+  <main id="main" class="auth">
+    <aside class="auth__aside">
+      <img class="auth__photo" data-vh-img="auth" data-w="1200" alt="" decoding="async">
+      <div class="auth__aside-copy">
+        <a class="auth__logo" href="/index.html" aria-label="VolunteerHub home"><span data-vh-logo></span><span>VolunteerHub</span></a>
+        <p class="auth__aside-title">Be the change.<br>Volunteer today.</p>
+      </div>
+      <p class="auth__credit">Photo: <a href="https://unsplash.com" target="_blank" rel="noopener noreferrer">Unsplash</a></p>
+    </aside>
+
+    <section class="auth__main">
+      <div class="auth__card">
+        <div class="auth__top">
+          <a class="brand" href="/index.html" aria-label="VolunteerHub home"><span data-vh-logo></span><span>VolunteerHub</span></a>
+          <a class="auth__home" href="/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>Back to home</a>
+        </div>
+
+        <div id="state-loading" class="auth-panel" role="status">
+          <div class="spinner" aria-hidden="true"></div>
+          <h1>Signing you in&hellip;</h1>
+          <p>This only takes a moment.</p>
+        </div>
+        <div id="state-success" class="auth-panel" hidden>
+          <div class="auth-panel__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+          <h1 id="success-title">Email confirmed</h1>
+          <p id="success-text">Your account is ready. Taking you to your dashboard&hellip;</p>
+          <div class="auth-panel__actions"><a class="btn btn-primary btn-arrow" id="continue-link" href="/index.html"><span>Continue now</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></div>
+        </div>
+        <div id="state-info" hidden>
+          <div class="auth-panel">
+            <div class="auth-panel__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></div>
+            <h1 id="info-title">Verify your email</h1>
+            <p id="info-text">We sent you a confirmation link. Open it to activate your account. Did not get it? Enter your email and we will send another.</p>
+          </div>
+          <div id="auth-banner"></div>
+          <form id="resend-form" novalidate class="mt-6">
+            <div class="field">
+              <label class="sr-only" for="email">Email address</label>
+              <div class="input-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg><input class="input" id="email" name="email" type="email" placeholder="Email Address" autocomplete="email" inputmode="email" required></div>
+            </div>
+            <div id="form-error" class="alert alert-danger" role="alert" hidden></div>
+            <div id="resend-ok" class="alert alert-success" role="status" hidden>A new confirmation email is on its way.</div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="submit-btn">Resend confirmation email</button>
+          </form>
+          <p class="auth__switch"><a href="/login.html">Back to log in</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

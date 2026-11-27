@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About - VolunteerHub</title>
+  <meta name="description" content="VolunteerHub connects people who have time to give with the community organizations that need them.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script defer src="/js/core/config.js"></script>
+  <script defer src="/js/core/images.js"></script>
+  <script defer src="/js/core/ui.js"></script>
+  <script defer src="/js/core/api.js"></script>
+  <script defer src="/js/core/auth.js"></script>
+  <script defer src="/js/pages/about.js"></script>
+</head>
+<body class="has-hero">
+  <header id="navbar"></header>
+
+  <main id="main">
+    <section class="banner page-banner" aria-labelledby="about-title">
+      <img class="banner__img" data-vh-img="about" data-w="1600" alt="" fetchpriority="high" decoding="async">
+      <div class="banner__shade" aria-hidden="true"></div>
+      <div class="container">
+        <h1 id="about-title">Good things happen when neighbours show up.</h1>
+        <p>VolunteerHub is where people with a few spare hours meet the organizations that can put them to work.</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <section class="about-mission" aria-labelledby="mission-title">
+        <div>
+          <p class="eyebrow">Our mission</p>
+          <h2 id="mission-title" class="mt-3">Make giving time as easy as giving thanks.</h2>
+        </div>
+        <div>
+          <p>Most people want to help but do not know where to start, and most community groups are short of hands, not goodwill. We built VolunteerHub to close that gap.</p>
+          <p>Organizations post what they need, with dates, places and requirements spelled out. Volunteers find a good fit, apply in a minute and see exactly how many spots are left. Every shift is recorded, so the hours you give are never lost.</p>
+        </div>
+      </section>
+
+      <dl class="about-stats" id="about-stats" aria-label="VolunteerHub in numbers">
+        <div class="about-stat"><dt>Volunteers</dt><dd data-stat="volunteers">&ndash;</dd></div>
+        <div class="about-stat"><dt>Partner organizations</dt><dd data-stat="organizations">&ndash;</dd></div>
+        <div class="about-stat"><dt>Open opportunities</dt><dd data-stat="opportunities">&ndash;</dd></div>
+        <div class="about-stat"><dt>Hours given</dt><dd data-stat="hours">&ndash;</dd></div>
+      </dl>
+
+      <section class="about-twocol" aria-label="How VolunteerHub works">
+        <div class="about-col">
+          <h3>For volunteers</h3>
+          <ol>
+            <li><strong>Create a free profile</strong>Tell us your skills, interests and when you are free.</li>
+            <li><strong>Find a good fit</strong>Filter by cause, city and date, then apply with a short note.</li>
+            <li><strong>Show up and track your impact</strong>Get reminders, join the event and watch your hours add up.</li>
+          </ol>
+          <a class="btn btn-primary btn-arrow" href="/register.html"><span>Become a volunteer</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+        <div class="about-col">
+          <h3>For organizations</h3>
+          <ol>
+            <li><strong>Register and get verified</strong>Describe your mission so volunteers know who they are helping.</li>
+            <li><strong>Post an opportunity</strong>Set the date, place, requirements and how many people you need.</li>
+            <li><strong>Choose, welcome and record</strong>Accept applicants, send updates and log attendance and hours.</li>
+          </ol>
+          <a class="btn btn-primary btn-arrow" href="/register.html?type=organization"><span>Register your organization</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+        </div>
+      </section>
+
+      <section class="about-values" aria-labelledby="values-title">
+        <div class="about-values__head">
+          <p class="eyebrow">What we believe</p>
+          <h2 id="values-title">Four ideas we build around</h2>
+        </div>
+        <div class="value-grid">
+          <div class="value-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg><h3>Kindness first</h3><p>Every message, label and button is written for a person who is trying to help.</p></div>
+          <div class="value-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><h3>Trust you can see</h3><p>Verified organizations, clear requirements and honest spot counts.</p></div>
+          <div class="value-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><h3>Time is precious</h3><p>Applying takes a minute, and your hours are recorded for good.</p></div>
+          <div class="value-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><h3>Everyone belongs</h3><p>Anyone can give time, from a single afternoon to a regular shift.</p></div>
+        </div>
+      </section>
+    </div>
+
+    <section class="final-cta" aria-labelledby="about-cta-title">
+      <div class="container">
+        <div class="cta-card">
+          <div>
+            <h2 id="about-cta-title">Ready to lend a hand?</h2>
+            <p>Join free as a volunteer, or bring your organization and meet the people who want to help.</p>
+          </div>
+          <div class="cta-card__actions">
+            <a class="btn btn-lg btn-light btn-arrow" href="/opportunities.html"><span>Browse opportunities</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+            <a class="btn btn-lg btn-secondary cta-card__ghost" href="/contact.html">Contact us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
+</body>
+</html>

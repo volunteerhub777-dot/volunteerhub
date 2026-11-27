@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Volunteer opportunities - VolunteerHub</title>
+  <meta name="description" content="Search and filter volunteer opportunities by cause, city, date and skills.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/pages.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script defer src="/js/core/config.js"></script>
+  <script defer src="/js/core/images.js"></script>
+  <script defer src="/js/core/ui.js"></script>
+  <script defer src="/js/core/api.js"></script>
+  <script defer src="/js/core/auth.js"></script>
+  <script defer src="/js/pages/opportunities.js"></script>
+</head>
+<body>
+  <header id="navbar"></header>
+
+  <main id="main">
+    <section class="banner browse-hero" aria-labelledby="browse-title">
+      <img class="banner__img" data-vh-img="browse" data-w="1600" alt="" decoding="async">
+      <div class="banner__shade" aria-hidden="true"></div>
+      <div class="container">
+        <h1 id="browse-title">Volunteer Opportunities</h1>
+        <p>Discover meaningful opportunities near you</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <form class="browse-bar" id="search-form" role="search" aria-label="Search opportunities" novalidate>
+        <div class="input-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <label class="sr-only" for="f-q">Search by keyword</label>
+          <input class="input" id="f-q" type="search" placeholder="Search by keyword..." autocomplete="off" maxlength="80">
+        </div>
+        <div class="input-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          <label class="sr-only" for="f-city">Location</label>
+          <select class="select" id="f-city"><option value="">Location</option></select>
+        </div>
+        <div>
+          <label class="sr-only" for="f-category">Category</label>
+          <select class="select" id="f-category"><option value="">All Categories</option></select>
+        </div>
+        <button type="submit" class="btn btn-primary">Search</button>
+      </form>
+
+      <div class="browse browse__layout">
+        <aside class="filters" id="filters-panel" aria-label="Filters">
+          <div class="filters__head">
+            <h2>Filters</h2>
+            <button type="button" class="icon-btn filters__close" id="filters-close" aria-label="Close filters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+          </div>
+          <form id="filters-form" novalidate>
+            <div class="filters__group">
+              <span class="filters__label" id="cat-label">Category</span>
+              <div class="filters__cats" id="f-cats" role="group" aria-labelledby="cat-label"></div>
+            </div>
+            <div class="filters__group">
+              <label class="filters__label" for="f-city2">Location</label>
+              <select class="select" id="f-city2"><option value="">Any Location</option></select>
+            </div>
+            <div class="filters__group">
+              <label class="filters__label" for="f-date">Date</label>
+              <select class="select" id="f-date">
+                <option value="">Any Date</option>
+                <option value="week">This week</option>
+                <option value="month">This month</option>
+                <option value="custom">Custom range</option>
+              </select>
+              <div class="field-row filters__dates" id="f-dates" hidden>
+                <div class="field"><label for="f-from">From</label><input class="input" id="f-from" type="date"></div>
+                <div class="field"><label for="f-to">To</label><input class="input" id="f-to" type="date"></div>
+              </div>
+            </div>
+            <div class="filters__group">
+              <label class="filters__label" for="f-skills">Skills</label>
+              <input class="input" id="f-skills" type="text" placeholder="teaching, first aid" autocomplete="off" maxlength="120">
+              <p class="hint xs muted mt-2">Separate skills with commas.</p>
+            </div>
+            <div class="filters__group">
+              <label class="switch"><input type="checkbox" id="f-remote"> <span>Remote only</span></label>
+            </div>
+            <button type="button" class="filters__clear" id="filters-clear"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></svg>Clear Filters</button>
+            <button type="button" class="btn btn-primary btn-block filters__apply" id="filters-apply">Show results</button>
+          </form>
+        </aside>
+        <div class="filters-scrim" id="filters-scrim" hidden></div>
+
+        <section class="browse__results" aria-label="Results">
+          <div class="browse__mobilebar">
+            <button type="button" class="btn btn-secondary" id="filters-toggle" aria-expanded="false" aria-controls="filters-panel">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg>
+              Filters <span class="browse__badge" id="filters-count" hidden>0</span>
+            </button>
+          </div>
+          <div class="browse__summary">
+            <p class="browse__count" id="results-count" role="status" aria-live="polite">Loading&hellip;</p>
+            <label class="browse__sort"><span>Sort by</span>
+              <select class="select" id="f-sort">
+                <option value="soonest">Starting soonest</option>
+                <option value="newest">Newest listings</option>
+                <option value="spots">Most spots left</option>
+              </select>
+            </label>
+          </div>
+          <div class="chips browse__active" id="active-filters" aria-label="Active filters"></div>
+          <div class="grid grid-cards browse__grid" id="results" aria-live="polite"></div>
+          <div id="pagination"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="footer"></footer>
+</body>
+</html>

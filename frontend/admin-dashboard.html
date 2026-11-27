@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin dashboard - VolunteerHub</title>
+  <meta name="description" content="Administer VolunteerHub: users, organizations, opportunities, categories, applications and platform activity.">
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script defer src="/js/core/config.js"></script>
+  <script defer src="/js/core/images.js"></script>
+  <script defer src="/js/core/ui.js"></script>
+  <script defer src="/js/core/api.js"></script>
+  <script defer src="/js/core/auth.js"></script>
+  <script defer src="/js/pages/dash-shell.js"></script>
+  <script defer src="/js/pages/admin/common.js"></script>
+  <script defer src="/js/pages/admin/overview.js"></script>
+  <script defer src="/js/pages/admin/users.js"></script>
+  <script defer src="/js/pages/admin/organizations.js"></script>
+  <script defer src="/js/pages/admin/opportunities.js"></script>
+  <script defer src="/js/pages/admin/categories.js"></script>
+  <script defer src="/js/pages/admin/applications.js"></script>
+  <script defer src="/js/pages/admin/activity.js"></script>
+  <script defer src="/js/pages/admin/messages.js"></script>
+  <script defer src="/js/pages/admin-dashboard.js"></script>
+</head>
+<body data-dash-title="Admin Console">
+  <div class="dash">
+    <aside id="sidebar" class="dash-sidebar" aria-label="Admin navigation"></aside>
+    <main id="main" class="dash-main">
+      <div id="admin-root" class="admin-root">
+        <div class="admin-boot" aria-hidden="true">
+          <div class="skeleton admin-boot__title"></div>
+          <div class="grid grid-stats">
+            <div class="skeleton admin-skel-tile"></div>
+            <div class="skeleton admin-skel-tile"></div>
+            <div class="skeleton admin-skel-tile"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My profile - VolunteerHub</title>
+  <meta name="description" content="Manage your volunteer profile, skills and interests, and review your volunteering history.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/volunteer.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script defer src="/js/core/config.js"></script>
+  <script defer src="/js/core/images.js"></script>
+  <script defer src="/js/core/ui.js"></script>
+  <script defer src="/js/core/api.js"></script>
+  <script defer src="/js/core/auth.js"></script>
+  <script defer src="/js/pages/dash-shell.js"></script>
+  <script defer src="/js/pages/volunteer-profile.js"></script>
+</head>
+<body data-dash-title="My Profile">
+  <div class="dash">
+    <aside id="sidebar" class="dash-sidebar" aria-label="Dashboard menu"></aside>
+
+    <main id="main" class="dash-main">
+      <header class="dash-header">
+        <div>
+          <p class="dash-lead">Keep your details, skills and interests current so organizations and our recommendations fit you better.</p>
+        </div>
+      </header>
+
+      <section class="card vp-hero" id="profile-hero" aria-label="Profile summary">
+        <div class="skeleton vp-hero__skeleton"></div>
+      </section>
+
+      <form class="vp-form dash-section" id="profile-form" novalidate autocomplete="off">
+        <div id="form-error" class="alert alert-danger mb-4" role="alert" hidden></div>
+
+        <section class="card mb-6" aria-labelledby="h-details">
+          <div class="card-head"><h2 id="h-details">Personal details</h2></div>
+          <div class="card-body">
+            <div class="field-row">
+              <div class="field">
+                <label for="p-name">Full name <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="p-name" name="fullName" type="text" maxlength="80" autocomplete="name" required>
+              </div>
+              <div class="field field-readonly">
+                <label for="p-email">Email</label>
+                <input class="input" id="p-email" type="email" readonly aria-describedby="p-email-hint">
+                <p class="hint" id="p-email-hint">Your sign-in email cannot be changed here.</p>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="p-phone">Phone</label>
+                <input class="input" id="p-phone" name="phone" type="tel" maxlength="30" autocomplete="tel" placeholder="+20 100 000 0000">
+              </div>
+              <div class="field">
+                <label for="p-availability">Availability</label>
+                <select class="select" id="p-availability" name="availability">
+                  <option value="">Not specified</option>
+                  <option value="weekdays">Weekdays</option>
+                  <option value="weekends">Weekends</option>
+                  <option value="evenings">Evenings</option>
+                  <option value="flexible">Flexible</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-row">
+              <div class="field">
+                <label for="p-city">City</label>
+                <input class="input" id="p-city" name="city" type="text" maxlength="80" autocomplete="address-level2">
+              </div>
+              <div class="field">
+                <label for="p-country">Country</label>
+                <input class="input" id="p-country" name="country" type="text" maxlength="80" autocomplete="country-name">
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="p-avatar">Profile picture URL</label>
+              <input class="input" id="p-avatar" name="avatarUrl" type="url" maxlength="500" placeholder="https://example.com/me.jpg" inputmode="url">
+              <p class="hint">Optional. Paste a link to an image; we show your initials when it is empty.</p>
+            </div>
+
+            <div class="field">
+              <div class="label-row">
+                <label for="p-bio">About you</label>
+                <span class="counter" id="bio-counter" aria-live="polite">0/600</span>
+              </div>
+              <textarea class="textarea" id="p-bio" name="bio" rows="4" placeholder="Tell organizations a little about yourself and why you volunteer."></textarea>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="h-skills">
+          <div class="card-head"><h2 id="h-skills">Skills and interests</h2></div>
+          <div class="card-body">
+            <div class="field" id="field-skills">
+              <label for="skills-input">Skills</label>
+              <div class="tag-input" id="skills-tags"></div>
+              <input type="hidden" name="skills" value="">
+              <div class="tag-meta">
+                <p class="hint" id="skills-hint">Type a skill and press Enter or comma. Up to 20 skills.</p>
+                <p class="counter" id="skills-count" aria-live="polite">0/20</p>
+              </div>
+            </div>
+
+            <div class="field" id="field-interests">
+              <label for="interests-input">Interests</label>
+              <div class="tag-input" id="interests-tags"></div>
+              <input type="hidden" name="interests" value="">
+              <div class="tag-suggest" id="interests-suggest" hidden></div>
+              <div class="tag-meta">
+                <p class="hint" id="interests-hint">Causes you care about, for example environment or education. Up to 20 interests.</p>
+                <p class="counter" id="interests-count" aria-live="polite">0/20</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="vp-form__bar">
+          <span class="muted" id="dirty-note" hidden>You have unsaved changes.</span>
+          <button type="button" class="btn btn-secondary" id="btn-reset" disabled>Discard changes</button>
+          <button type="submit" class="btn btn-primary" id="btn-save">Save profile</button>
+        </div>
+      </form>
+
+      <section class="card dash-section" aria-labelledby="h-history">
+        <div class="card-head"><h2 id="h-history">Volunteering history</h2></div>
+        <div class="card-body" id="history"></div>
+      </section>
+
+      <section class="card vp-danger dash-section" aria-labelledby="h-danger">
+        <div class="card-head"><h2 id="h-danger">Danger zone</h2></div>
+        <div class="vp-danger__row">
+          <p>Deleting your account permanently removes your profile, applications, notifications and logged hours. This cannot be undone.</p>
+          <button type="button" class="btn btn-danger-ghost" id="btn-delete">Delete my account</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+</body>
+</html>

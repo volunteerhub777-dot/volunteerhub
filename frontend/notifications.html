@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Notifications - VolunteerHub</title>
+  <meta name="description" content="Updates about your applications, event reminders and announcements.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/volunteer.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script defer src="/js/core/config.js"></script>
+  <script defer src="/js/core/images.js"></script>
+  <script defer src="/js/core/ui.js"></script>
+  <script defer src="/js/core/api.js"></script>
+  <script defer src="/js/core/auth.js"></script>
+  <script defer src="/js/pages/dash-shell.js"></script>
+  <script defer src="/js/pages/notifications.js"></script>
+</head>
+<body data-dash-title="Notifications">
+  <div class="dash">
+    <aside id="sidebar" class="dash-sidebar" aria-label="Dashboard menu"></aside>
+
+    <main id="main" class="dash-main">
+      <header class="dash-header">
+        <div>
+          <p class="dash-lead" id="nt-sub">Updates about your applications, reminders and announcements.</p>
+        </div>
+        <button type="button" class="btn btn-secondary" id="mark-all" disabled>
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          Mark all as read
+        </button>
+      </header>
+
+      <div class="nt-tools">
+        <div class="tabs" id="nt-tabs" role="tablist" aria-label="Filter notifications"></div>
+      </div>
+
+      <div id="nt-panel" role="tabpanel" tabindex="-1">
+        <div id="nt-list" aria-live="polite"></div>
+        <div id="nt-pagination"></div>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>

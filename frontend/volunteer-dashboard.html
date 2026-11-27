@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard - VolunteerHub</title>
+  <meta name="description" content="Your volunteering at a glance: hours, upcoming events, achievements, applications and recommendations.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/layout.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/volunteer.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script defer src="/js/core/config.js"></script>
+  <script defer src="/js/core/images.js"></script>
+  <script defer src="/js/core/ui.js"></script>
+  <script defer src="/js/core/api.js"></script>
+  <script defer src="/js/core/auth.js"></script>
+  <script defer src="/js/pages/dash-shell.js"></script>
+  <script defer src="/js/pages/volunteer-dashboard.js"></script>
+</head>
+<body data-dash-title="My Dashboard">
+  <div class="dash">
+    <aside id="sidebar" class="dash-sidebar" aria-label="Dashboard menu"></aside>
+
+    <main id="main" class="dash-main">
+      <header class="dash-header">
+        <div>
+          <h2 id="greeting">Welcome back! <span aria-hidden="true">&#128075;</span></h2>
+          <p id="greeting-sub">Together, you&rsquo;ve made a difference.</p>
+        </div>
+        <a class="btn btn-primary btn-pill-arrow" href="/opportunities.html">Find opportunities
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </header>
+
+      <div id="dash-content">
+        <section class="grid grid-stats" id="stats" aria-label="Your volunteering at a glance"></section>
+
+        <div class="vd-row dash-section">
+          <section class="vd-upcoming" aria-labelledby="h-upcoming">
+            <div class="dash-sec-head">
+              <h2 id="h-upcoming">Upcoming Events</h2>
+              <a class="dash-more" href="/my-applications.html?status=accepted">View All
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+            <div id="upcoming"></div>
+          </section>
+
+          <aside class="vd-quote" aria-label="A thought for today">
+            <span class="vd-quote__leaf" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            </span>
+            <blockquote class="vd-quote__text">&ldquo;Small actions make a big difference.&rdquo;</blockquote>
+            <svg class="vd-quote__hills dash-hills" viewBox="0 0 280 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+              <path d="M0 70c30-26 62-34 96-20s58 12 84-6 66-14 100 8v70H0z" fill="#c3dcc3"/>
+              <path d="M0 88c36-22 70-24 104-10s64 6 92-8 58-6 84 6v44H0z" fill="#a9cbaa"/>
+              <path d="M0 104c40-16 78-14 114-4s70 4 166-8v28H0z" fill="#88b58f"/>
+            </svg>
+          </aside>
+        </div>
+
+        <section class="dash-section" id="achievements-section" aria-labelledby="h-achievements" hidden>
+          <div class="dash-sec-head">
+            <h2 id="h-achievements">Achievements</h2>
+            <span class="muted small" id="achievements-count"></span>
+          </div>
+          <div class="vd-badges" id="achievements"></div>
+        </section>
+
+        <div class="vol-columns dash-section">
+          <section class="card vol-panel" aria-labelledby="h-applications">
+            <div class="card-head">
+              <h2 id="h-applications">Active applications</h2>
+              <a class="dash-more" href="/my-applications.html">Manage all
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+            <div id="applications"></div>
+          </section>
+
+          <section class="card vol-panel" aria-labelledby="h-notifications">
+            <div class="card-head">
+              <h2 id="h-notifications">Recent notifications</h2>
+              <a class="dash-more" href="/notifications.html">View All
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
+            <div id="notifications"></div>
+          </section>
+        </div>
+
+        <section class="dash-section" aria-labelledby="h-recommended">
+          <div class="dash-sec-head">
+            <h2 id="h-recommended">Recommended for you</h2>
+            <a class="dash-more" href="/opportunities.html">Browse all
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+          <div id="recommended-tip"></div>
+          <div class="grid grid-cards" id="recommended"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+</body>
+</html>
