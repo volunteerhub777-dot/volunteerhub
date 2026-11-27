@@ -223,7 +223,8 @@ body.auth-page { background: var(--cream); }
 @media (min-width: 900px) {
   .browse__mobilebar, .filters__close, .filters__apply, .filters-scrim { display: none !important; }
   .browse__layout { grid-template-columns: 270px minmax(0, 1fr); gap: 28px; }
-  .filters { position: sticky; top: calc(var(--nav-h) + 16px); }
+  /* Sticky panel that is never taller than the window: it scrolls on its own. */
+  .filters { position: sticky; top: calc(var(--nav-h) + 16px); align-self: start; max-height: calc(100vh - var(--nav-h) - 32px); overflow-y: auto; scrollbar-width: thin; }
 }
 @media (min-width: 1200px) { .browse__grid { grid-template-columns: repeat(3, 1fr); } }
 
